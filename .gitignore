@@ -1,0 +1,7 @@
+dist/
+bin/
+.aws-sam/
+node_modules/
+*.log
+.DS_Store
+coverage.out

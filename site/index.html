@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SchemaPulse — API JSON Breaking-Change Diff &amp; Serverless Uptime Monitor</title>
+    <meta
+      name="description"
+      content="Compare JSON API payloads locally in your browser to catch breaking schema changes, generate Draft 2020-12 JSON Schema, and alert Slack/Discord via serverless monitors."
+    />
+    <link rel="canonical" href="https://schemapulse.otiumlabs-dev.workers.dev/" />
+    <meta property="og:title" content="SchemaPulse — API JSON Breaking-Change Diff &amp; Monitor" />
+    <meta
+      property="og:description"
+      content="Catch silent breaking JSON field removals, type flips, and nullable regressions before production breaks."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://schemapulse.otiumlabs-dev.workers.dev/" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SchemaPulse",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "url": "https://schemapulse.otiumlabs-dev.workers.dev/",
+        "description": "Compare JSON API payloads locally in your browser to catch breaking schema changes, generate Draft 2020-12 JSON Schema, and alert Slack/Discord via serverless monitors.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Organization",
+          "name": "Otium Labs"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="./">
+          <span class="brand-dot" aria-hidden="true"></span>
+          SchemaPulse
+        </a>
+        <nav class="nav-links">
+          <a href="#diff-tool">Diff Tool</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#otium-suite">More Tools</a>
+          <a href="/privacy">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <p class="eyebrow">By Otium Labs · Zero-Server Browser Diff + AWS Serverless Monitor</p>
+        <h1>Catch silent breaking JSON API changes before your users do.</h1>
+        <p class="subtitle">
+          Paste any baseline and current JSON payload below to classify breaking vs. non-breaking changes by JSONPath,
+          generate a Draft 2020-12 JSON Schema, and copy a Markdown diff report — 100% locally with zero data uploaded.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#diff-tool">Run Free JSON Diff</a>
+          <a class="btn btn-secondary" href="#pricing">Cloud Monitor Plans</a>
+        </div>
+      </section>
+
+      <section id="diff-tool" class="container card tool-card">
+        <div class="tool-header">
+          <div>
+            <h2>Live JSON Breaking-Change Diff &amp; Schema Generator</h2>
+            <p class="muted">Runs locally in your browser. Zero payloads leave your device.</p>
+          </div>
+          <div class="preset-group" role="group" aria-label="Sample JSON presets">
+            <button type="button" class="btn btn-sm" data-preset="breaking">Breaking Type Flip</button>
+            <button type="button" class="btn btn-sm" data-preset="payments">Billing Webhook</button>
+            <button type="button" class="btn btn-sm" data-preset="llm">LLM Response</button>
+          </div>
+        </div>
+
+        <div class="editor-grid">
+          <label class="editor-pane">
+            <span class="label-row"><strong>Baseline JSON</strong> (expected contract)</span>
+            <textarea id="baseline-input" spellcheck="false" rows="12"></textarea>
+          </label>
+          <label class="editor-pane">
+            <span class="label-row"><strong>Current JSON</strong> (latest response)</span>
+            <textarea id="current-input" spellcheck="false" rows="12"></textarea>
+          </label>
+        </div>
+
+        <div class="action-bar">
+          <button id="run-diff-btn" type="button" class="btn btn-primary">Compare Payloads</button>
+          <button id="copy-md-btn" type="button" class="btn btn-secondary">Copy Markdown Report</button>
+          <button id="copy-schema-btn" type="button" class="btn btn-secondary">Copy JSON Schema</button>
+          <span id="copy-status" class="status-note" role="status" aria-live="polite"></span>
+        </div>
+
+        <div id="error-box" class="error-box" hidden></div>
+
+        <div class="summary-strip" id="summary-strip">
+          <div class="stat"><span class="stat-label">Status</span><strong id="stat-status">—</strong></div>
+          <div class="stat"><span class="stat-label">Breaking</span><strong id="stat-breaking">0</strong></div>
+          <div class="stat"><span class="stat-label">Non-breaking</span><strong id="stat-nonbreaking">0</strong></div>
+        </div>
+
+        <div class="results-grid">
+          <div>
+            <h3>Detected Changes</h3>
+            <ul id="changes-list" class="changes-list"></ul>
+          </div>
+          <div>
+            <h3>Inferred JSON Schema (Draft 2020-12)</h3>
+            <pre id="schema-output" class="code-out"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing" class="container pricing-section">
+        <h2>Simple Pricing</h2>
+        <p class="muted">
+          Use the local browser diff tool free forever. Managed 5-minute serverless API monitoring runs on isolated AWS Lambda
+          + DynamoDB infrastructure with Polar.sh billing.
+        </p>
+        <div class="pricing-grid">
+          <article class="card price-card">
+            <h3>Free Browser Tool</h3>
+            <p class="price">$0 <span>forever</span></p>
+            <ul>
+              <li>Unlimited local JSON breaking-change diffs</li>
+              <li>Draft 2020-12 JSON Schema generator</li>
+              <li>1-click Markdown report copy</li>
+              <li>Zero server uploads or tracking</li>
+            </ul>
+            <a class="btn btn-secondary" href="#diff-tool">Use Now</a>
+          </article>
+
+          <article class="card price-card featured">
+            <span class="badge">Cloud Monitor · Launching Soon</span>
+            <h3>Starter</h3>
+            <p class="price">$19 <span>/ month</span></p>
+            <ul>
+              <li>Up to 10 monitored HTTP/JSON endpoints</li>
+              <li>5-minute polling interval (serverless)</li>
+              <li>Latency, HTTP status &amp; TLS expiry alerts</li>
+              <li>Slack, Discord &amp; generic webhook alerts</li>
+            </ul>
+            <a
+              class="btn btn-primary"
+              data-plan="starter"
+              data-checkout-url=""
+              href="mailto:otiumlabs.dev@gmail.com?subject=SchemaPulse%20Starter%20Early%20Access"
+            >Request Early Access</a>
+          </article>
+
+          <article class="card price-card">
+            <span class="badge">Cloud Monitor · Launching Soon</span>
+            <h3>Team</h3>
+            <p class="price">$49 <span>/ month</span></p>
+            <ul>
+              <li>Up to 50 monitored HTTP/JSON endpoints</li>
+              <li>5-minute polling + 30-day run history API</li>
+              <li>SSRF-hardened outbound checks</li>
+              <li>Priority support via email</li>
+            </ul>
+            <a
+              class="btn btn-secondary"
+              data-plan="team"
+              data-checkout-url=""
+              href="mailto:otiumlabs.dev@gmail.com?subject=SchemaPulse%20Team%20Early%20Access"
+            >Request Early Access</a>
+          </article>
+        </div>
+      </section>
+
+      <section id="otium-suite" class="container card suite-card">
+        <h2>More Developer Tools by Otium Labs</h2>
+        <div class="suite-grid">
+          <a href="https://chainpulse.otiumlabs-dev.workers.dev/" target="_blank" rel="noopener">
+            <strong>ChainPulse</strong>
+            <span>Exact BigInt Wei/Gwei/ETH converter, gas fee estimator, topic0 catalog &amp; EVM RPC alerts.</span>
+          </a>
+          <a href="https://tokenledger.otiumlabs-dev.workers.dev/" target="_blank" rel="noopener">
+            <strong>TokenLedger</strong>
+            <span>Compare monthly LLM API spend across 30 models with prompt caching and batch discounts.</span>
+          </a>
+          <a href="https://chatvault-site.pages.dev/" target="_blank" rel="noopener">
+            <strong>ChatVault</strong>
+            <span>Export ChatGPT, Claude &amp; Gemini threads to clean Markdown and Obsidian locally.</span>
+          </a>
+          <a href="https://blurshield-site.pages.dev/" target="_blank" rel="noopener">
+            <strong>BlurShield</strong>
+            <span>1-click auto-blur for emails, revenue figures &amp; API keys before screen sharing.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer container">
+      <p>
+        Built by <strong>Otium Labs</strong> · Provided as-is with no uptime or SLA guarantee for the free tool.
+        Not affiliated with any third-party API vendor.
+        <a href="/privacy">Privacy Policy</a>
+      </p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

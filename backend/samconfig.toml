@@ -1,0 +1,11 @@
+version = 0.1
+
+[default.deploy.parameters]
+stack_name = "otium-schemapulse-prod"
+resolve_s3 = true
+s3_prefix = "otium-schemapulse-prod"
+region = "us-east-1"
+profile = "otiumlabs"
+confirm_changeset = false
+fail_on_empty_changeset = false
+capabilities = "CAPABILITY_IAM"

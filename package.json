@@ -1,0 +1,13 @@
+{
+  "name": "schemapulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SchemaPulse — API JSON Breaking-Change Diff & Serverless Uptime Monitor by Otium Labs",
+  "type": "module",
+  "scripts": {
+    "build": "node -e \"console.log('Static site ready in ./site')\"",
+    "dev": "npx serve site -l 4174",
+    "test:unit": "node --test tests/diff-engine.test.mjs",
+    "test": "npm run test:unit && (cd backend && go test -race ./...)"
+  }
+}
